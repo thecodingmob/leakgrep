@@ -2,25 +2,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeakGrep — Your website dey leak customers. We find the holes.</title><meta name="description" content="Free scan: LeakGrep checks your WhatsApp button, checkout links, forms, prices and trust signals, then shows your top 3 money leaks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css"></head><body>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="/">leak<b>grep</b>_</a>
-<nav class="links"><a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a class="logo" href="/"><span class="mark">L</span>Leak<b>Grep</b></a>
+<div class="navright"><nav class="links"><a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
 <a href="/privacy.html">Privacy</a><a href="mailto:thisismegoodness@gmail.com">Support</a></nav>
+<a class="pill" href="/#scan">Free scan</a>
 <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-</div><div class="wrap"><nav class="mobile">
+</div></div><div class="wrap"><nav class="mobile">
 <a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
 <a href="/privacy.html">Privacy</a><a href="mailto:thisismegoodness@gmail.com">Support</a>
 </nav></div></header>
 
 <main class="wrap">
-<section class="hero">
-<p class="kicker">$ leakgrep scan your-website</p>
-<h1>Your website dey <span class="leak">leak customers</span>. We find the holes.</h1>
+<section class="hero" id="scan">
+<p class="kicker">Free website leak scan</p>
+<h1>Your website dey <span class="hl">leak customers</span>. We find the holes.</h1>
 <p class="sub">Paste your business website. LeakGrep tests the money path — WhatsApp button,
 checkout links, contact form, prices, broken links, trust signals — and shows your
 <strong>top 3 leaks free</strong>, with evidence.</p>
+<div class="trust"><span>Free scan</span><span>No signup</span><span>Priced in naira</span></div>
 <form class="panel" id="scanForm">
 <label for="scanUrl">Your website link</label>
 <input id="scanUrl" type="text" inputmode="url" placeholder="yourbusiness.com" autocomplete="url">
@@ -31,16 +33,51 @@ checkout links, contact form, prices, broken links, trust signals — and shows 
 <div id="result"></div>
 </section>
 <section>
-<h2>What LeakGrep checks</h2>
+<div class="blackcard">
+<p class="kicker">LeakGrep · sample report</p>
+<div class="bubble">Scan my shop website and show me where customers dey drop.</div>
+<p><strong style="color:#fff">On it. Here is what the scan tests:</strong></p>
+<ul class="checklist">
+<li>WhatsApp button present and number format correct</li>
+<li>Checkout and payment links actually go somewhere</li>
+<li>Contact form can submit, email and phone visible</li>
+<li>Prices shown, expired promos taken down</li>
+</ul>
+<p class="fine">Sample only — your real report uses evidence from your own page.</p>
+</div>
+<p class="kicker">What LeakGrep checks</p>
+<h2>Every hole between visitor and payment.</h2>
 <div class="grid">
-<div class="card"><h3>WhatsApp path</h3><p class="evidence">Broken or wrong-format WhatsApp buttons that send ready buyers nowhere.</p></div>
-<div class="card"><h3>Payment path</h3><p class="evidence">Dead checkout links, buttons pointing to "#", missing prices, expired promos still live.</p></div>
-<div class="card"><h3>Contact path</h3><p class="evidence">Forms that cannot submit, no email/phone visible, broken links.</p></div>
-<div class="card"><h3>Trust path</h3><p class="evidence">Missing refund info, privacy/terms, slow or non-mobile pages.</p></div>
+<div class="card"><p class="num">01</p><h3>WhatsApp path</h3><p>Broken or wrong-format WhatsApp buttons that send ready buyers nowhere.</p></div>
+<div class="card"><p class="num">02</p><h3>Payment path</h3><p>Dead checkout links, buttons pointing to "#", missing prices, expired promos still live.</p></div>
+<div class="card"><p class="num">03</p><h3>Contact path</h3><p>Forms that cannot submit, no email/phone visible, broken links.</p></div>
+<div class="card"><p class="num">04</p><h3>Trust path</h3><p>Missing refund info, privacy/terms, slow or non-mobile pages.</p></div>
 </div>
 <p class="sub">Every finding comes with the evidence we saw and the exact fix. We never invent
 lost-lead numbers — if we cannot prove it from your page, we do not claim it.</p>
-<p><a class="btn secondary" href="/pricing.html">See full report pricing</a></p>
+<p class="kicker" style="margin-top:36px">How it works</p>
+<h2>Exactly what happens after you scan.</h2>
+<div class="steps">
+<div class="step"><p class="kicker">Step 1</p><h3>Paste your website link</h3>
+<p>No signup for the free scan. We only read your public homepage.</p></div>
+<div class="step"><p class="kicker">Step 2</p><h3>Get your Leak Score and top 3 leaks</h3>
+<p>Each leak shows the evidence we saw and the fix, so you can act immediately.</p></div>
+<div class="step"><p class="kicker">Step 3</p><h3>Unlock the full report if you want every hole</h3>
+<p>Paid plans email the full report within 24 hours, plus a weekly rescan for new leaks.</p></div>
+</div>
+<p><a class="btn dark" href="/pricing.html">See full report pricing</a></p>
+<p class="kicker" style="margin-top:36px">Questions</p>
+<h2>Before you scan.</h2>
+<div class="faq">
+<details><summary>Is the free scan really free?</summary>
+<p>Yes. The free scan shows your Leak Score and top 3 leaks, with no signup. Paid plans unlock every leak in the full report.</p></details>
+<details><summary>Do you log into my website?</summary>
+<p>No. LeakGrep reads your public homepage, its links and forms. We do not submit your forms or collect your customers' data.</p></details>
+<details><summary>What does monitoring mean?</summary>
+<p>Plain and honest: a weekly rescan of your site, with any new leaks emailed to you. No dashboard you will never open.</p></details>
+<details><summary>How do I pay?</summary>
+<p>Securely by Paystack in naira, one payment per year. Business is ₦25,000/year, Agency is ₦150,000/year for up to 20 client sites.</p></details>
+</div>
 </section>
 </main>
 <script>
@@ -82,7 +119,12 @@ document.getElementById("scanForm").addEventListener("submit",async e=>{
 });
 </script>
 <footer class="site"><div class="wrap">
-<span>LeakGrep</span><a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a class="logo" href="/"><span class="mark">L</span>Leak<b>Grep</b></a>
+<a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
 <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a>
-<a href="mailto:thisismegoodness@gmail.com">Support: thisismegoodness@gmail.com</a>
-</div></footer><script src="/app.js"></script></body></html>
+<p class="fine">Support: <a href="mailto:thisismegoodness@gmail.com">thisismegoodness@gmail.com</a></p>
+</div></footer>
+<div class="bottombar"><div class="wrap">
+<strong>Free scan · top 3 leaks<small>No signup · priced in naira</small></strong>
+<a class="pill" href="/#scan">Scan free</a>
+</div></div><script src="/app.js"></script></body></html>
