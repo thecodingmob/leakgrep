@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeakGrep Pricing — Full report + weekly rescans</title><meta name="description" content="Business ₦25,000/year, Agency ₦150,000/year. Full leak report with fix guidance and weekly rescans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/">leak<b>grep</b>_</a>
+<nav class="links"><a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a href="/privacy.html">Privacy</a><a href="mailto:thisismegoodness@gmail.com">Support</a></nav>
+<button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div><div class="wrap"><nav class="mobile">
+<a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a href="/privacy.html">Privacy</a><a href="mailto:thisismegoodness@gmail.com">Support</a>
+</nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+<p class="kicker">$ leakgrep pricing</p>
+<h1>Plug every hole, <span class="leak">not just 3</span>.</h1>
+<p class="sub">Free scan shows your top 3 leaks. Paid plans unlock the full report —
+every leak, evidence and fix guidance — delivered to your email within 24 hours of payment,
+plus a <strong>weekly rescan</strong> of your site with new leaks emailed to you.
+That weekly rescan is the monitoring: plain and honest, no dashboard you will never open.</p>
+<div class="panel">
+<label for="buyerEmail">Your email (full report goes here)</label>
+<input id="buyerEmail" type="email" placeholder="you@business.com" autocomplete="email">
+<label for="buyerSite" style="margin-top:14px">Website to monitor</label>
+<input id="buyerSite" type="text" inputmode="url" placeholder="yourbusiness.com">
+</div>
+<div class="grid">
+<div class="card"><h3>Business</h3><p class="price">₦25,000<span class="fine">/year</span></p>
+<ul><li>1 website</li><li>Full leak report, every finding + fix guidance</li>
+<li>Weekly rescan, new leaks by email</li><li>Email support</li></ul>
+<p class="fine checkout-status" data-status="business" role="status" style="font-weight:700;min-height:22px"></p>
+<button class="btn checkout-btn" type="button" data-plan="business" style="width:100%">Get Business — ₦25,000/year</button></div>
+<div class="card"><h3>Agency</h3><p class="price">₦150,000<span class="fine">/year</span></p>
+<ul><li>Up to 20 client websites</li><li>Full leak report per site, client-ready</li>
+<li>Weekly rescans, new leaks by email</li><li>Priority email support</li></ul>
+<p class="fine checkout-status" data-status="agency" role="status" style="font-weight:700;min-height:22px"></p>
+<button class="btn checkout-btn" type="button" data-plan="agency" style="width:100%">Get Agency — ₦150,000/year</button></div>
+</div>
+<p class="fine">Checkout is processed securely by Paystack in naira, one payment per year.
+No fake deadline or seat limit. Questions:
+<a href="mailto:thisismegoodness@gmail.com">thisismegoodness@gmail.com</a></p>
+<p class="fine" id="paidNote"></p>
+</section></main>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get("site"))document.getElementById("buyerSite").value=q.get("site");
+if(q.get("paid"))document.getElementById("paidNote").textContent=
+ "Payment received — thank you. Your full report will be emailed within 24 hours. If it does not arrive, email thisismegoodness@gmail.com with your payment reference.";
+document.querySelectorAll(".checkout-btn").forEach(btn=>btn.addEventListener("click",async()=>{
+  const status=document.querySelector(`[data-status="${btn.dataset.plan}"]`);
+  const email=document.getElementById("buyerEmail").value.trim();
+  const site=document.getElementById("buyerSite").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    status.className="err checkout-status";status.textContent="Enter a valid email above first — your full report goes there.";
+    document.getElementById("buyerEmail").focus();return;}
+  document.querySelectorAll(".checkout-btn").forEach(b=>b.disabled=true);
+  const label=btn.textContent;btn.textContent="Opening Paystack…";
+  status.className="fine checkout-status";status.textContent="Opening secure Paystack checkout…";
+  try{
+    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),20000);
+    const r=await fetch("/api/checkout",{method:"POST",signal:ctrl.signal,
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({plan:btn.dataset.plan,email,site})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.authorization_url)throw new Error(d.error||"Checkout could not start.");
+    location.href=d.authorization_url;
+  }catch(e){
+    status.className="err checkout-status";
+    status.textContent=e.name==="AbortError"?"Paystack took too long. Check your connection and tap again.":e.message;
+    document.querySelectorAll(".checkout-btn").forEach(b=>b.disabled=false);
+    btn.textContent=label;
+  }
+}));
+</script>
+<footer class="site"><div class="wrap">
+<span>LeakGrep</span><a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a>
+<a href="mailto:thisismegoodness@gmail.com">Support: thisismegoodness@gmail.com</a>
+</div></footer><script src="/app.js"></script></body></html>

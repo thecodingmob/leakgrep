@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeakGrep — Your website dey leak customers. We find the holes.</title><meta name="description" content="Free scan: LeakGrep checks your WhatsApp button, checkout links, forms, prices and trust signals, then shows your top 3 money leaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/">leak<b>grep</b>_</a>
+<nav class="links"><a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a href="/privacy.html">Privacy</a><a href="mailto:thisismegoodness@gmail.com">Support</a></nav>
+<button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div><div class="wrap"><nav class="mobile">
+<a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a href="/privacy.html">Privacy</a><a href="mailto:thisismegoodness@gmail.com">Support</a>
+</nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+<p class="kicker">$ leakgrep scan your-website</p>
+<h1>Your website dey <span class="leak">leak customers</span>. We find the holes.</h1>
+<p class="sub">Paste your business website. LeakGrep tests the money path — WhatsApp button,
+checkout links, contact form, prices, broken links, trust signals — and shows your
+<strong>top 3 leaks free</strong>, with evidence.</p>
+<form class="panel" id="scanForm">
+<label for="scanUrl">Your website link</label>
+<input id="scanUrl" type="text" inputmode="url" placeholder="yourbusiness.com" autocomplete="url">
+<p class="fine" id="scanStatus" role="status" style="font-weight:700;min-height:22px"></p>
+<button class="btn" id="scanBtn" type="submit" style="width:100%">Scan my website — free</button>
+<p class="fine">Free scan shows 3 leaks. No signup. We only read your public homepage.</p>
+</form>
+<div id="result"></div>
+</section>
+<section>
+<h2>What LeakGrep checks</h2>
+<div class="grid">
+<div class="card"><h3>WhatsApp path</h3><p class="evidence">Broken or wrong-format WhatsApp buttons that send ready buyers nowhere.</p></div>
+<div class="card"><h3>Payment path</h3><p class="evidence">Dead checkout links, buttons pointing to "#", missing prices, expired promos still live.</p></div>
+<div class="card"><h3>Contact path</h3><p class="evidence">Forms that cannot submit, no email/phone visible, broken links.</p></div>
+<div class="card"><h3>Trust path</h3><p class="evidence">Missing refund info, privacy/terms, slow or non-mobile pages.</p></div>
+</div>
+<p class="sub">Every finding comes with the evidence we saw and the exact fix. We never invent
+lost-lead numbers — if we cannot prove it from your page, we do not claim it.</p>
+<p><a class="btn secondary" href="/pricing.html">See full report pricing</a></p>
+</section>
+</main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("scanForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const url=document.getElementById("scanUrl").value.trim();
+  const status=document.getElementById("scanStatus");
+  const btn=document.getElementById("scanBtn");
+  const box=document.getElementById("result");
+  if(!url){status.className="err";status.textContent="Paste your website link first.";return;}
+  btn.disabled=true;btn.textContent="Scanning…";
+  status.className="fine";status.textContent="Testing your money path — this can take up to 30 seconds…";
+  try{
+    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),45000);
+    const r=await fetch("/api/scan",{method:"POST",signal:ctrl.signal,
+      headers:{"Content-Type":"application/json"},body:JSON.stringify({url})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||"Scan failed. Check the link and try again.");
+    status.textContent="";
+    const leaks=d.leaks.map(f=>`<div class="leak-item"><span class="sev ${esc(f.severity)}">${esc(f.severity)}</span>
+      <h3>${esc(f.title)}</h3><p class="evidence">Evidence: ${esc(f.evidence)}</p>
+      <p class="fix">Fix: ${esc(f.fix)}</p></div>`).join("");
+    const locked=d.lockedLeaks?`<div class="leak-item"><p class="locked">████████████ ████████ ██████████ ████████</p>
+      <p><strong>+ ${d.lockedLeaks} more leak${d.lockedLeaks>1?"s":""} found.</strong>
+      The full report unlocks every leak with fix guidance, plus weekly rescans so new leaks get caught.</p>
+      <p><a class="btn" href="/pricing.html?site=${encodeURIComponent(d.hostname)}">Unlock full report — ₦25,000/year</a></p></div>`:"";
+    box.innerHTML=`<div class="panel"><p class="kicker">Leak Score — ${esc(d.hostname)}</p>
+      <p class="score">${d.score}<span style="font-size:24px;color:var(--muted)">/100</span></p>
+      <p><strong>${esc(d.grade)}</strong> · ${d.totalLeaks} leak${d.totalLeaks===1?"":"s"} found${d.demo?" · demo mode (HTML checks only)":""}</p>
+      ${d.screenshot?`<p><img src="${esc(d.screenshot)}" alt="Screenshot of ${esc(d.hostname)}" style="border:1px solid var(--line);border-radius:12px"></p>`:""}
+      ${leaks||'<p class="fix">No leaks found on the checks we ran. Tight money path.</p>'}${locked}
+      <p class="fine">${esc(d.note)}</p></div>`;
+    box.scrollIntoView({behavior:"smooth"});
+  }catch(err){
+    status.className="err";
+    status.textContent=err.name==="AbortError"?"Scan took too long. Check your connection and try again.":err.message;
+  }finally{btn.disabled=false;btn.textContent="Scan my website — free";}
+});
+</script>
+<footer class="site"><div class="wrap">
+<span>LeakGrep</span><a href="/">Free scan</a><a href="/pricing.html">Pricing</a>
+<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a>
+<a href="mailto:thisismegoodness@gmail.com">Support: thisismegoodness@gmail.com</a>
+</div></footer><script src="/app.js"></script></body></html>
